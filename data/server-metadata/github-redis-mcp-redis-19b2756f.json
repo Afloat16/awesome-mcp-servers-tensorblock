@@ -1,0 +1,32 @@
+{
+  "id": "github-redis-mcp-redis-19b2756f",
+  "source": {
+    "projectUrl": "https://github.com/redis/mcp-redis"
+  },
+  "links": {
+    "repo": "https://github.com/redis/mcp-redis",
+    "docs": "https://github.com/redis/mcp-redis#readme"
+  },
+  "install": {
+    "commands": ["uvx --from redis-mcp-server@latest redis-mcp-server"],
+    "env": ["REDIS_HOST", "REDIS_PORT", "REDIS_USERNAME", "REDIS_PWD"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "Redis database authentication uses REDIS_USERNAME and REDIS_PWD. Omit credentials for a local Redis instance that does not require authentication.",
+      "Set REDIS_HOST and REDIS_PORT for the target database. TLS-enabled deployments also need the REDIS_SSL and certificate settings documented upstream."
+    ]
+  },
+  "clients": ["Claude Desktop", "VS Code"],
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Launch command, stdio transport, environment variable names, clients, and license checked against the official README and pyproject.toml.",
+      "The published redis-mcp-server command successfully printed --help. No Redis connection or data operation was exercised."
+    ]
+  }
+}

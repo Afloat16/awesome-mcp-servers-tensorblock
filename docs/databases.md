@@ -63,6 +63,7 @@ Servers providing interfaces to various database types like SQL, NoSQL, Vector D
 - [jalakoo/remote-neo4j-mcp-server](https://github.com/jalakoo/remote-neo4j-mcp-server): Deploy a remote MCP server on Cloudflare Workers with OAuth login and connect it to Claude Desktop for seamless tool integration.
 - [smahesaniya/mcp-mssql](https://github.com/smahesaniya/mcp-mssql): Facilitates SQL query execution against Microsoft SQL Server databases, supporting only SELECT queries.
 - [michael7736/mysql-mcp-server](https://github.com/michael7736/mysql-mcp-server): Facilitates SQL query execution on MySQL databases via MCP, supporting CRUD operations with JSON results and transaction logging.
+- [redis/mcp-redis](https://github.com/redis/mcp-redis): Official Redis MCP server for working with Redis data structures, searching stored data, and inspecting databases. Install: `uvx --from redis-mcp-server@latest redis-mcp-server` with `REDIS_HOST`, `REDIS_PORT`, `REDIS_USERNAME`, and `REDIS_PWD` for an authenticated deployment. Transport: stdio. License: MIT.
 - [skeet-build/redis](https://github.com/skeet-build/redis): Facilitates read-only access to Redis databases, enabling LLMs to inspect and execute Redis commands.
 - [skeet-build/mysql](https://github.com/skeet-build/mysql): Facilitates read-only access to MySQL databases, allowing LLMs to inspect schemas and execute queries seamlessly.
 - [skeet-build/postgres](https://github.com/skeet-build/postgres): Facilitates read-only access to PostgreSQL databases for LLMs, enabling schema inspection and query execution.
