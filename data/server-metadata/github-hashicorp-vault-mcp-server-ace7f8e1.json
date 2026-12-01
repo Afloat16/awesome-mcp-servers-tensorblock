@@ -1,0 +1,49 @@
+{
+  "id": "github-hashicorp-vault-mcp-server-ace7f8e1",
+  "source": {
+    "projectUrl": "https://github.com/hashicorp/vault-mcp-server"
+  },
+  "links": {
+    "repo": "https://github.com/hashicorp/vault-mcp-server",
+    "docs": "https://github.com/hashicorp/vault-mcp-server#readme"
+  },
+  "install": {
+    "commands": [
+      "docker run -i --rm -e VAULT_ADDR -e VAULT_TOKEN hashicorp/vault-mcp-server"
+    ],
+    "env": [
+      "VAULT_ADDR",
+      "VAULT_TOKEN"
+    ],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "api-key",
+    "notes": [
+      "Requires a running Vault server and a Vault token with permissions for the requested operations. Set VAULT_ADDR to the server address and VAULT_TOKEN to the authentication token; the Docker command forwards both into the container.",
+      "Vault Enterprise namespaces optionally use VAULT_NAMESPACE. Add it to the client environment and Docker -e arguments when needed. Token policies govern accessible mounts and secrets."
+    ]
+  },
+  "clients": [
+    "VS Code"
+  ],
+  "tools": {
+    "names": [
+      "list_mounts",
+      "list_secrets",
+      "read_secret"
+    ],
+    "source": "self_reported"
+  },
+  "license": "MPL-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Docker stdio setup, required token and address, optional namespace, tool names, and license checked against the official README, Dockerfile, and LICENSE.",
+      "Docker Hub confirms the published hashicorp/vault-mcp-server:latest image with Linux amd64, arm64, 386, and arm manifests. The Dockerfile starts the binary in stdio mode. No container or Vault operation was executed."
+    ]
+  }
+}
