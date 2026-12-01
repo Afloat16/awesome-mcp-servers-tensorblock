@@ -2,6 +2,8 @@
 
 Servers providing web search capabilities or interfacing with specialized search APIs/platforms.
 
+- [brave/brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server): Official Brave Search MCP server for web, image, news, video, and local search through the Brave Search API. Install: `npx -y @brave/brave-search-mcp-server --transport stdio` with `BRAVE_API_KEY`. Transport: stdio. Auth: API key. License: MIT.
+
 - [Job Opportunities API (JOA)](https://github.com/lucagiftzek/joa-mcp): Remote Streamable HTTP MCP server (`https://api.jobopportunitiesapi.org/mcp`) for searching live job postings collected from employers' own career sites, with company hiring trends and a change feed. Free plan; the coverage tool needs no key.
 
 - [FlashData MCP](https://github.com/flashdatadev/flashdata-mcp): Official local stdio and hosted Streamable HTTP MCP server (`https://data.flashdata.dev/mcp`) for real-time Google Search (Web, News, Images, Shopping, Videos, Places), timestamped YouTube transcripts/metadata, and cloud video downloads (free trial, no credit card required).

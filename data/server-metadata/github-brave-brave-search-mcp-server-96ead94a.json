@@ -1,0 +1,35 @@
+{
+  "id": "github-brave-brave-search-mcp-server-96ead94a",
+  "source": {
+    "projectUrl": "https://github.com/brave/brave-search-mcp-server"
+  },
+  "links": {
+    "repo": "https://github.com/brave/brave-search-mcp-server",
+    "docs": "https://github.com/brave/brave-search-mcp-server#readme"
+  },
+  "install": {
+    "commands": ["npx -y @brave/brave-search-mcp-server --transport stdio"],
+    "env": ["BRAVE_API_KEY"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "api-key",
+    "notes": [
+      "Set BRAVE_API_KEY to a Brave Search API subscription key. Available search and Answers capabilities depend on the subscription plan."
+    ]
+  },
+  "clients": ["Claude Desktop", "VS Code"],
+  "tools": {
+    "names": ["brave_web_search", "brave_image_search", "brave_news_search"],
+    "source": "self_reported"
+  },
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Install command, stdio transport, API key variable, clients, representative tools, and license checked against the official README and package.json.",
+      "The published package successfully printed --help, including the stdio transport option. No authenticated search request was performed."
+    ]
+  }
+}
