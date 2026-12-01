@@ -1,0 +1,37 @@
+{
+  "id": "github-qdrant-mcp-server-qdrant-a057ee69",
+  "source": {
+    "projectUrl": "https://github.com/qdrant/mcp-server-qdrant"
+  },
+  "links": {
+    "repo": "https://github.com/qdrant/mcp-server-qdrant",
+    "docs": "https://github.com/qdrant/mcp-server-qdrant#readme"
+  },
+  "install": {
+    "commands": ["uvx mcp-server-qdrant"],
+    "env": ["QDRANT_URL", "QDRANT_API_KEY", "COLLECTION_NAME"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "api-key",
+    "notes": [
+      "Set QDRANT_API_KEY for an API-key-protected Qdrant deployment; omit it for an unauthenticated local server.",
+      "Set QDRANT_URL, including its port, and COLLECTION_NAME for the default collection. The server also supports local storage through QDRANT_LOCAL_PATH instead of QDRANT_URL."
+    ]
+  },
+  "clients": ["Claude Desktop", "Claude Code", "Cursor", "VS Code", "Windsurf"],
+  "tools": {
+    "count": 2,
+    "names": ["qdrant-store", "qdrant-find"],
+    "source": "self_reported"
+  },
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Command, default stdio transport, environment variables, tools, clients, and license checked against the official README and package manifest.",
+      "The published mcp-server-qdrant 0.8.1 wheel confirms the executable, transport default, environment aliases, and tool registrations. No database or embedding operation was exercised."
+    ]
+  }
+}
