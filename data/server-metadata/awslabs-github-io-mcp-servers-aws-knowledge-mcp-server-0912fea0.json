@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/server-metadata.schema.json",
+  "id": "awslabs-github-io-mcp-servers-aws-knowledge-mcp-server-0912fea0",
+  "source": {
+    "projectUrl": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server"
+  },
+  "links": {
+    "docs": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server",
+    "endpoint": "https://knowledge-mcp.global.api.aws"
+  },
+  "install": {
+    "commands": [],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": ["streamable-http"],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The public AWS Knowledge server does not require credentials or an AWS account. Internet access and a client that supports remote Streamable HTTP MCP servers are required.",
+      "The hosted service is subject to rate limits and the AWS Site Terms: https://aws.amazon.com/terms/. This is a documentation service, not an AWS account-management connection."
+    ]
+  },
+  "clients": ["Kiro", "Cursor", "VS Code"],
+  "tools": {
+    "count": 5,
+    "names": [
+      "aws___read_documentation",
+      "aws___search_documentation",
+      "aws___list_regions",
+      "aws___get_regional_availability",
+      "aws___retrieve_skill"
+    ],
+    "source": "verified"
+  },
+  "license": "Hosted service subject to AWS Site Terms",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The endpoint, Streamable HTTP transport, no-account authentication model, supported clients, and service terms were checked against the official AWS Knowledge documentation.",
+      "On 2026-12-01, unauthenticated initialize and tools/list requests succeeded against the public endpoint. The server identified itself as AWSKnowledgeMCP 1.0.0 and listed the five tool names recorded here.",
+      "No documentation tool or AWS account operation was executed. Protocol discovery does not establish the behavior or correctness of every tool."
+    ]
+  }
+}
