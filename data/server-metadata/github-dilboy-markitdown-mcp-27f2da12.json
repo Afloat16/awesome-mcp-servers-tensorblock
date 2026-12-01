@@ -1,0 +1,47 @@
+{
+  "id": "github-dilboy-markitdown-mcp-27f2da12",
+  "source": {
+    "projectUrl": "https://github.com/dilboy/markitdown-mcp"
+  },
+  "links": {
+    "docs": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp"
+  },
+  "install": {
+    "commands": [
+      "pip install markitdown-mcp",
+      "markitdown-mcp"
+    ],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio",
+    "streamable-http",
+    "sse"
+  ],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The default command starts a local stdio server without authentication or required environment variables. Install the published markitdown-mcp package into the Python environment used by the client.",
+      "The server is intended for local trusted agents and can convert files and network resources accessible to its process. Optional HTTP/SSE modes are also unauthenticated and documented for localhost use."
+    ]
+  },
+  "clients": [
+    "Claude Desktop"
+  ],
+  "tools": {
+    "count": 1,
+    "names": [
+      "convert_to_markdown"
+    ],
+    "source": "self_reported"
+  },
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The existing catalog entry and its README refer to the same markitdown-mcp PyPI package maintained in microsoft/markitdown. This sidecar supplies the official package documentation and executable for that existing profile.",
+      "The published markitdown-mcp 0.0.1a8 wheel confirms the executable, default stdio path, HTTP/SSE modes, convert_to_markdown tool, Python >=3.10 requirement, and MIT package license. No server process or document conversion was run."
+    ]
+  }
+}
