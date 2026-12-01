@@ -1,0 +1,33 @@
+{
+  "id": "github-mongodb-js-mongodb-mcp-server-2118aa61",
+  "source": {
+    "projectUrl": "https://github.com/mongodb-js/mongodb-mcp-server"
+  },
+  "links": {
+    "repo": "https://github.com/mongodb-js/mongodb-mcp-server",
+    "docs": "https://www.mongodb.com/docs/mcp-server/get-started/"
+  },
+  "install": {
+    "commands": ["npx -y mongodb-mcp-server@latest --readOnly"],
+    "env": ["MDB_MCP_CONNECTION_STRING"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "Database authentication is supplied through MDB_MCP_CONNECTION_STRING, including the database username and password when required.",
+      "This configuration uses direct database access. Atlas management tools require the separate Atlas credentials or OAuth setup documented upstream."
+    ]
+  },
+  "clients": ["Claude Desktop", "Cursor", "Codex", "VS Code"],
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Launch command, connection-string environment variable, read-only flag, clients, and license checked against the official README and package manifest.",
+      "The published npm package was confirmed as mongodb-mcp-server 3.4.0. A database connection was not exercised.",
+      "Upstream recommends Node.js 22.13 or later. The generated command preserves the read-only setting used in the official examples."
+    ]
+  }
+}
