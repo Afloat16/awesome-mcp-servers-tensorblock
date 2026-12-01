@@ -1,0 +1,30 @@
+{
+  "id": "github-chromedevtools-chrome-devtools-mcp-379642de",
+  "source": {
+    "projectUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  },
+  "links": {
+    "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "docs": "https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"
+  },
+  "install": {
+    "commands": ["npx -y chrome-devtools-mcp@latest"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The local stdio server does not require an API key. Install Node.js LTS, npm, and a current stable Chrome release or newer."
+    ]
+  },
+  "clients": ["Claude Code", "Cursor", "VS Code"],
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Install command, prerequisites, client support, and license checked against the official README and package.json.",
+      "The published package's --version command returned 1.14.0; browser tools were not exercised."
+    ]
+  }
+}
