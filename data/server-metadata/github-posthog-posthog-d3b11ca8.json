@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/server-metadata.schema.json",
+  "id": "github-posthog-posthog-d3b11ca8",
+  "source": {
+    "projectUrl": "https://github.com/PostHog/posthog/tree/master/services/mcp"
+  },
+  "links": {
+    "repo": "https://github.com/PostHog/posthog",
+    "docs": "https://posthog.com/docs/model-context-protocol",
+    "endpoint": "https://mcp.posthog.com/mcp"
+  },
+  "install": {
+    "commands": [],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": ["streamable-http"],
+  "auth": {
+    "type": "oauth",
+    "notes": [
+      "Sign in to PostHog when the MCP client requests OAuth authorization. The same server URL routes to the authenticated account's US or EU region.",
+      "This configuration uses the documented hosted endpoint with a client that supports remote MCP and OAuth. Personal API key authentication is a separate setup documented upstream.",
+      "Available operations depend on the account and authorized projects. The upstream FAQ documents project access restrictions and the readonly query parameter for read-only sessions."
+    ]
+  },
+  "clients": ["Claude Desktop", "Claude Code", "Cursor", "Codex", "VS Code"],
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The old PostHog/posthog-mcp repository returns 404. The official documentation links to the maintained MCP service in PostHog/posthog.",
+      "Endpoint, OAuth setup, supported clients, Streamable HTTP transport, and the MCP package's MIT license were checked against the official documentation and current source.",
+      "An unauthenticated endpoint request returned the expected 401 with OAuth resource discovery metadata; the public metadata endpoint returned 200. No account was authenticated and no PostHog data operation was executed."
+    ]
+  }
+}
