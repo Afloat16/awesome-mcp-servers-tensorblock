@@ -1,0 +1,35 @@
+{
+  "id": "github-bytebase-dbhub-46b716d8",
+  "source": {
+    "projectUrl": "https://github.com/bytebase/dbhub"
+  },
+  "links": {
+    "repo": "https://github.com/bytebase/dbhub",
+    "docs": "https://github.com/bytebase/dbhub/blob/main/docs/config/command-line.mdx"
+  },
+  "install": {
+    "commands": ["npx -y @bytebase/dbhub@latest --transport stdio"],
+    "env": ["DSN"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "Set DSN to the database connection string, including credentials when required by the selected database. Local SQLite does not require database credentials.",
+      "This selects the local stdio transport. Database permissions and read-only guardrails must be configured for the chosen database; the default SQL tool can execute writes."
+    ]
+  },
+  "tools": {
+    "names": ["execute_sql", "search_objects"],
+    "source": "verified"
+  },
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Launch command, DSN environment variable, transport, and license checked against the official CLI documentation and package manifest. Node.js 22.5 or later is required.",
+      "Published DBHub 2.1.0 completed an MCP stdio initialization, listed these tools, and returned the expected SELECT 1 result against an in-memory SQLite database. Other database drivers and authenticated remote connections were not exercised."
+    ]
+  }
+}
