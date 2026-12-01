@@ -1,0 +1,42 @@
+{
+  "id": "github-microsoft-azure-devops-mcp-d5cb09fc",
+  "source": {
+    "projectUrl": "https://github.com/microsoft/azure-devops-mcp"
+  },
+  "links": {
+    "repo": "https://github.com/microsoft/azure-devops-mcp",
+    "docs": "https://github.com/microsoft/azure-devops-mcp/blob/main/docs/GETTINGSTARTED.md"
+  },
+  "install": {
+    "commands": [
+      "npx -y @azure-devops/mcp {organization}"
+    ],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "oauth",
+    "notes": [
+      "Replace {organization} in the launch arguments with your Azure DevOps organization name. The default local flow prompts for a Microsoft account with access to that organization; no client secret or access token is required in this config.",
+      "Outside GitHub Codespaces, authentication defaults to interactive sign-in. In GitHub Codespaces it defaults to Azure CLI authentication. Alternative Azure CLI, environment credential, and PAT modes are documented upstream.",
+      "Microsoft recommends its hosted remote MCP server for general use. This npm configuration is the supported local stdio option; see the upstream README for remote migration and setup guidance."
+    ]
+  },
+  "clients": [
+    "VS Code",
+    "Codex",
+    "Claude Code",
+    "Cursor"
+  ],
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The npm command, required organization argument, local stdio transport, and authentication defaults were checked against the official README and server entry point. The README requires Node.js 20 or later.",
+      "The published @azure-devops/mcp 2.11.1 tarball integrity, executable, argument parser, and MIT license were verified. No server startup, sign-in, Azure DevOps connection, or organization operation was performed."
+    ]
+  }
+}
