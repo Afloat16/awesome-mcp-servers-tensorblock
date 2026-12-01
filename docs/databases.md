@@ -51,6 +51,7 @@ Servers providing interfaces to various database types like SQL, NoSQL, Vector D
 - [vitalyDV/mysql-mcp](https://github.com/vitalyDV/mysql-mcp): Facilitates interaction with MySQL databases through a Model Context Protocol server, enabling SQL query execution and schema retrieval.
 - [executeautomation/mcp-database-server](https://github.com/executeautomation/mcp-database-server): Facilitates database interactions with Claude by connecting to SQLite and SQL Server databases.
 - [alaturqua/mcp-trino-python](https://github.com/alaturqua/mcp-trino-python): Facilitates advanced data exploration and management in Trino and Iceberg through a standardized interface.
+- [chroma-core/chroma-mcp](https://github.com/chroma-core/chroma-mcp): Official Chroma MCP server for managing collections and documents and querying them with semantic search. Install: `uvx chroma-mcp --client-type persistent` with `CHROMA_DATA_DIR` set to a local data directory. Transport: stdio. Auth: none for local persistent storage. License: Apache-2.0.
 - [volteditor/mcp.chroma](https://github.com/volteditor/mcp.chroma): Facilitates vector embeddings and document management with ChromaDB through a versatile MCP interface.
 - [OrMacc/claude-mcp-mongodb-integration](https://github.com/OrMacc/claude-mcp-mongodb-integration): Integrates MongoDB with Claude using MCP, enabling natural language database queries.
 - [wescleytorres/mcp-postgres](https://github.com/wescleytorres/mcp-postgres): Facilitates read-only access to PostgreSQL databases, enabling LLMs to inspect schemas and execute queries.

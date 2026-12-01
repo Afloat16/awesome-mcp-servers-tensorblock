@@ -1,0 +1,36 @@
+{
+  "id": "github-chroma-core-chroma-mcp-c909eadc",
+  "source": {
+    "projectUrl": "https://github.com/chroma-core/chroma-mcp"
+  },
+  "links": {
+    "repo": "https://github.com/chroma-core/chroma-mcp",
+    "docs": "https://github.com/chroma-core/chroma-mcp#readme"
+  },
+  "install": {
+    "commands": ["uvx chroma-mcp --client-type persistent"],
+    "env": ["CHROMA_DATA_DIR"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The local persistent client does not require credentials. Set CHROMA_DATA_DIR to an absolute local directory to preserve collections between server runs.",
+      "Chroma Cloud and authenticated HTTP deployments require separate connection settings documented upstream. External embedding providers may require their own API keys."
+    ]
+  },
+  "clients": ["Claude Desktop"],
+  "tools": {
+    "names": ["chroma_list_collections", "chroma_create_collection", "chroma_query_documents"],
+    "source": "self_reported"
+  },
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Persistent client configuration, CHROMA_DATA_DIR, representative tools, client example, and license checked against the official README and pyproject.toml.",
+      "The published chroma-mcp 0.2.6 wheel confirms the executable, persistent client option, CHROMA_DATA_DIR handling, and stdio transport. No database or embedding operation was exercised."
+    ]
+  }
+}
