@@ -1,0 +1,53 @@
+{
+  "id": "github-neo4j-mcp-32fee3e7",
+  "source": {
+    "projectUrl": "https://github.com/neo4j/mcp"
+  },
+  "links": {
+    "repo": "https://github.com/neo4j/mcp",
+    "docs": "https://neo4j.com/docs/mcp/current/"
+  },
+  "install": {
+    "commands": [
+      "pip install neo4j-mcp-server",
+      "python -m neo4j_mcp_server"
+    ],
+    "env": [
+      "NEO4J_MCP_URI",
+      "NEO4J_MCP_USERNAME",
+      "NEO4J_MCP_PASSWORD"
+    ],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "Requires a Neo4j database URI, username, and password via NEO4J_MCP_URI, NEO4J_MCP_USERNAME, and NEO4J_MCP_PASSWORD. The metadata schema has no database username/password auth type.",
+      "NEO4J_MCP_DATABASE optionally selects the database (default: neo4j). Set NEO4J_MCP_READ_ONLY=true to disable write-cypher. The configured database identity determines access."
+    ]
+  },
+  "clients": [
+    "Claude",
+    "Cursor",
+    "VS Code"
+  ],
+  "tools": {
+    "names": [
+      "get-schema",
+      "read-cypher",
+      "write-cypher"
+    ],
+    "source": "self_reported"
+  },
+  "license": "GPL-3.0-only",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Installation, Python module launch, database variables, client support, and tool names checked against the official README and published package. GPL-3.0-only is confirmed by the package; the upstream NOTICE describes separate commercial terms for Aura and commercial database use.",
+      "The published Linux neo4j-mcp-server 2.1.2 wheel ran successfully with python -m neo4j_mcp_server --help, confirming required environment variables and default stdio transport. No database connection or query was executed."
+    ]
+  }
+}
