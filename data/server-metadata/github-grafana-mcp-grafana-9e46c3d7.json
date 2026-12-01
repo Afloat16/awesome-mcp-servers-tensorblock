@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/server-metadata.schema.json",
+  "id": "github-grafana-mcp-grafana-9e46c3d7",
+  "source": {
+    "projectUrl": "https://github.com/grafana/mcp-grafana"
+  },
+  "links": {
+    "docs": "https://github.com/grafana/mcp-grafana#usage"
+  },
+  "install": {
+    "commands": ["uvx mcp-grafana"],
+    "env": ["GRAFANA_URL", "GRAFANA_SERVICE_ACCOUNT_TOKEN"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "bearer",
+    "notes": [
+      "Set GRAFANA_URL to your Grafana instance and GRAFANA_SERVICE_ACCOUNT_TOKEN to a service-account token with permissions for the tools you use.",
+      "This configuration uses the local stdio server. Network transports and alternative authentication methods require the separate setup documented upstream.",
+      "Grafana 9.0 or later is required for full functionality."
+    ]
+  },
+  "clients": ["Claude Desktop"],
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Launch command, environment variables, stdio transport, Grafana requirement, and license checked against the official README on 2026-12-01.",
+      "The published uvx mcp-grafana command starts and reports version v2.2.0. Authenticated Grafana operations were not exercised."
+    ]
+  }
+}
