@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/server-metadata.schema.json",
+  "id": "github-snyk-studio-mcp-2e7c2a49",
+  "source": {
+    "projectUrl": "https://github.com/snyk/studio-mcp"
+  },
+  "links": {
+    "repo": "https://github.com/snyk/studio-mcp",
+    "docs": "https://github.com/snyk/user-docs/blob/main/agent-security/agentic-security-with-snyk-studio/quickstart-guides/continue-guide.md"
+  },
+  "install": {
+    "commands": ["npx -y snyk@latest mcp -t stdio"],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "oauth",
+    "notes": [
+      "Authenticate the Snyk CLI with your Snyk account using snyk auth, or complete the MCP authentication prompt. Browser authentication uses OAuth by default; an existing CLI login can be reused.",
+      "The server runs locally through the Snyk CLI. Complete the repository folder-trust prompt before scanning; this command does not disable folder trust.",
+      "Scanning requires the relevant Snyk products to be enabled. Token-based authentication, regional settings, and optional organization selection are documented separately upstream."
+    ]
+  },
+  "clients": ["Continue", "Claude Desktop", "Cursor", "Codex", "VS Code"],
+  "tools": {
+    "names": ["snyk_sca_scan", "snyk_code_scan", "snyk_iac_scan", "snyk_container_scan"],
+    "source": "self_reported"
+  },
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The exact npx launch command and stdio transport were checked against Snyk's current official Continue setup guide. The official Studio MCP README describes the scan tools and the supported coding-assistant guides.",
+      "The published snyk 1.1309.0 npm package declares the snyk executable and Apache-2.0 license. Node.js and npm/npx must be available to the MCP client.",
+      "Generated client configurations were checked. The CLI was not launched, no Snyk account was authenticated, and no repository scan was performed.",
+      "This is the manual MCP connection only; it does not install Snyk Studio hooks or remediation skills."
+    ]
+  }
+}
