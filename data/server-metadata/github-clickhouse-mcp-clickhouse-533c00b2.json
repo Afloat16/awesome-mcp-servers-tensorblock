@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/server-metadata.schema.json",
+  "id": "github-clickhouse-mcp-clickhouse-533c00b2",
+  "source": {
+    "projectUrl": "https://github.com/ClickHouse/mcp-clickhouse"
+  },
+  "links": {
+    "docs": "https://github.com/ClickHouse/mcp-clickhouse#running-without-uv-using-system-python"
+  },
+  "install": {
+    "commands": ["python3 -m mcp_clickhouse.main"],
+    "env": ["CLICKHOUSE_HOST", "CLICKHOUSE_PORT", "CLICKHOUSE_USER", "CLICKHOUSE_PASSWORD"],
+    "confidence": "high"
+  },
+  "transport": ["stdio"],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "Set CLICKHOUSE_HOST and CLICKHOUSE_PORT for the database HTTP interface, and CLICKHOUSE_USER and CLICKHOUSE_PASSWORD for database authentication.",
+      "The local stdio transport does not require a separate MCP credential. HTTP/SSE server authentication is a separate configuration documented upstream.",
+      "TLS and certificate verification are enabled by default; use the HTTPS database port, normally 8443. A local plain-HTTP database needs the CLICKHOUSE_SECURE setting documented upstream.",
+      "Queries remain read-only by default. This configuration does not enable CLICKHOUSE_ALLOW_WRITE_ACCESS."
+    ]
+  },
+  "clients": ["Claude Desktop"],
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Before using this configuration, install the package into the same Python environment with python3 -m pip install mcp-clickhouse. Python 3.10 or later is required.",
+      "The module launch command, database environment variables, default stdio transport, and license were checked against the official README, package manifest, and module entry point on 2026-12-01.",
+      "Generated client configurations were checked. No authenticated ClickHouse connection or database operation was exercised."
+    ]
+  }
+}
