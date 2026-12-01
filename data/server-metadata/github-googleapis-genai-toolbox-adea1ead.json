@@ -1,0 +1,48 @@
+{
+  "id": "github-googleapis-genai-toolbox-adea1ead",
+  "source": {
+    "projectUrl": "https://github.com/googleapis/genai-toolbox"
+  },
+  "links": {
+    "repo": "https://github.com/googleapis/mcp-toolbox",
+    "docs": "https://mcp-toolbox.dev/documentation/configuration/prebuilt-configs/"
+  },
+  "install": {
+    "commands": [
+      "npx -y @toolbox-sdk/server --prebuilt=postgres --stdio"
+    ],
+    "env": [
+      "POSTGRES_HOST",
+      "POSTGRES_PORT",
+      "POSTGRES_DATABASE",
+      "POSTGRES_USER",
+      "POSTGRES_PASSWORD"
+    ],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "unknown",
+    "notes": [
+      "This example uses the PostgreSQL prebuilt configuration and authenticates to PostgreSQL with POSTGRES_USER and POSTGRES_PASSWORD. The catalog has no dedicated database username/password auth type; local stdio does not require an inbound MCP token.",
+      "Set POSTGRES_DATABASE, POSTGRES_USER, and POSTGRES_PASSWORD for your database. POSTGRES_HOST and POSTGRES_PORT default to localhost and 5432 when omitted. Optional POSTGRES_QUERY_PARAMS can provide PostgreSQL connection parameters.",
+      "Other database backends and custom tool configurations require their own connection settings; this launch example is specifically for PostgreSQL."
+    ]
+  },
+  "clients": [
+    "Claude Code",
+    "Codex",
+    "Gemini CLI",
+    "Google Antigravity"
+  ],
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The official repository was renamed from googleapis/genai-toolbox to googleapis/mcp-toolbox. The existing source URL and stable profile ID are retained, while the repository and documentation links point to the current project.",
+      "The launch flags and PostgreSQL environment variables were checked against the official README and prebuilt configuration. The published @toolbox-sdk/server 1.18.0 npm package integrity and executable wrapper were verified; no server or database operation was run."
+    ]
+  }
+}
