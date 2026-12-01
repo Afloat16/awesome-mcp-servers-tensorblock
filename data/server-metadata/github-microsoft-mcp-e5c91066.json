@@ -1,0 +1,41 @@
+{
+  "id": "github-microsoft-mcp-e5c91066",
+  "source": {
+    "projectUrl": "https://github.com/microsoft/mcp/tree/main/servers/Azure.Mcp.Server"
+  },
+  "links": {
+    "repo": "https://github.com/microsoft/mcp",
+    "docs": "https://learn.microsoft.com/azure/developer/azure-mcp-server/"
+  },
+  "install": {
+    "commands": [
+      "npx -y @azure/mcp@latest server start"
+    ],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "oauth",
+    "notes": [
+      "Azure operations use Microsoft Entra ID through the local developer credential chain. Sign in first with a supported method such as Azure CLI az login or the VS Code Azure extension. Local stdio itself does not require an inbound MCP token.",
+      "The signed-in identity needs the appropriate Azure RBAC permissions. The default local setup does not require adding a client secret to the MCP config; alternative credential providers are documented in the upstream authentication guide."
+    ]
+  },
+  "clients": [
+    "VS Code",
+    "Claude Code",
+    "Claude Desktop",
+    "Cursor"
+  ],
+  "license": "MIT",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "The old Azure/azure-mcp repository is archived and directs users to this Azure server in microsoft/mcp. Launch and local authentication were checked against the current official README and authentication guide.",
+      "The published @azure/mcp 4.0.0-beta.11 package confirms the azmcp executable, server start arguments, MIT license, and Node.js >=22 requirement. Its npm tarball integrity was verified. No Azure authentication or resource operation was performed."
+    ]
+  }
+}
