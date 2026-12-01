@@ -1,0 +1,52 @@
+{
+  "id": "github-dbt-labs-dbt-mcp-d2ecddb7",
+  "source": {
+    "projectUrl": "https://github.com/dbt-labs/dbt-mcp"
+  },
+  "links": {
+    "repo": "https://github.com/dbt-labs/dbt-mcp",
+    "docs": "https://docs.getdbt.com/docs/dbt-ai/mcp-quickstart-cli"
+  },
+  "install": {
+    "commands": [
+      "uvx dbt-mcp"
+    ],
+    "env": [
+      "DBT_PROJECT_DIR",
+      "DBT_PATH"
+    ],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The local stdio server needs no MCP credential. Set DBT_PROJECT_DIR to the absolute path of an existing dbt project and DBT_PATH to the absolute path of its installed dbt executable.",
+      "Warehouse access uses the local dbt project and profile credentials. Optional dbt platform toolsets require their own account, token, and environment settings documented upstream."
+    ]
+  },
+  "clients": [
+    "Claude Desktop",
+    "Claude Code",
+    "Cursor",
+    "VS Code"
+  ],
+  "tools": {
+    "names": [
+      "compile",
+      "list",
+      "parse"
+    ],
+    "source": "self_reported"
+  },
+  "license": "Apache-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Local launch command, required project/executable paths, client examples, and transport checked against the official dbt quickstart, environment reference, and package source.",
+      "The published dbt-mcp 2.10.3 wheel confirms the dbt-mcp executable and default stdio transport. No dbt project, warehouse, or platform operation was executed."
+    ]
+  }
+}
