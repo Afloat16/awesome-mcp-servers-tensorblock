@@ -1,0 +1,42 @@
+{
+  "id": "github-hashicorp-terraform-mcp-server-c68d6ca0",
+  "source": {
+    "projectUrl": "https://github.com/hashicorp/terraform-mcp-server"
+  },
+  "links": {
+    "repo": "https://github.com/hashicorp/terraform-mcp-server",
+    "docs": "https://github.com/hashicorp/terraform-mcp-server#readme"
+  },
+  "install": {
+    "commands": [
+      "docker run -i --rm hashicorp/terraform-mcp-server"
+    ],
+    "env": [],
+    "confidence": "high"
+  },
+  "transport": [
+    "stdio"
+  ],
+  "auth": {
+    "type": "none",
+    "notes": [
+      "The public Terraform Registry tools do not require a token. Docker must be installed and running for this local stdio launch.",
+      "HCP Terraform and Terraform Enterprise operations require TFE_TOKEN and the appropriate TFE_ADDRESS. Follow the upstream client example to forward these environment variables into the container when enabling those tools."
+    ]
+  },
+  "clients": [
+    "Claude Desktop",
+    "Claude Code",
+    "Cursor",
+    "Codex CLI",
+    "VS Code"
+  ],
+  "license": "MPL-2.0",
+  "verification": {
+    "status": "partial",
+    "notes": [
+      "Docker stdio command, public registry access, optional HCP credentials, supported clients, and MPL-2.0 license checked against the official README and Dockerfile.",
+      "The published hashicorp/terraform-mcp-server:latest image tag was confirmed in Docker Hub with Linux amd64, arm64, 386, and arm images. No container was started and no registry or HCP tool operation was exercised."
+    ]
+  }
+}
