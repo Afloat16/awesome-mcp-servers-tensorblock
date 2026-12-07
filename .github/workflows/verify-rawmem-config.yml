@@ -1,0 +1,60 @@
+name: Verify rawmem client configuration
+
+on:
+  push:
+    branches:
+      - validation/20261207-rawmem-049a45cb
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify exact rawmem merge source
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      SOURCE_SHA: 049a45cb660789930c0bb836137c15d30fcd96d3
+      SOURCE_TREE: f0bb944f4afb20adfc1a2d5f1f54d3ae04ed60fc
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 049a45cb660789930c0bb836137c15d30fcd96d3
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify source identity
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+
+      - name: Use repository Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20.20.2'
+
+      - name: Install locked dependencies
+        run: |
+          if [ -L node_modules ]; then rm -- node_modules; fi
+          npm ci --no-audit --no-fund
+
+      - name: Run all tests
+        run: npm test -- --pool=threads --poolOptions.threads.singleThread
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Restore and verify source
+        if: always()
+        run: |
+          rm -rf -- node_modules
+          git restore --source="$SOURCE_SHA" -- node_modules
+          git diff --exit-code
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
